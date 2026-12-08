@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools faidx @@
+    timeout: 5

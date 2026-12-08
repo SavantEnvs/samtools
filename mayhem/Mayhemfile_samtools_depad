@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-depad
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-depad/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools depad -o /dev/null @@
+    timeout: 5

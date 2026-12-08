@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-reset
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-reset/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools reset -o /dev/null @@
+    timeout: 5

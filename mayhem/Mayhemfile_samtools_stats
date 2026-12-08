@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-stats
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-stats/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools stats @@
+    timeout: 5
