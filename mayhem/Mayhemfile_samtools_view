@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-view
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-view/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools view -h -o /dev/null @@
+    timeout: 5

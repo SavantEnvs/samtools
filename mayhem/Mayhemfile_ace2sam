@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: ace2sam
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/ace2sam/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/misc/ace2sam @@
+    timeout: 5

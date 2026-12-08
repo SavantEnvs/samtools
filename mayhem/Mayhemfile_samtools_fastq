@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-fastq
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-fastq/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools fastq -T RG,BC -0 /dev/null -o /dev/null @@
+    timeout: 5

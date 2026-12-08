@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-targetcut
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-targetcut/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools targetcut @@
+    timeout: 5

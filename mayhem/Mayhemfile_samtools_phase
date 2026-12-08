@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-phase
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-phase/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools phase -b /tmp/phase_out @@
+    timeout: 5

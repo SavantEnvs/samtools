@@ -1,0 +1,7 @@
+project: savantenvs/samtools
+target: print-error
+
+cmds:
+  - cmd: /mayhem/mayhem/fuzz_print_error
+    timeout: 5
+    libfuzzer: true

@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-split
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-split/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools split -f /tmp/split_%#.%. -u /tmp/split_unassigned.bam @@
+    timeout: 5

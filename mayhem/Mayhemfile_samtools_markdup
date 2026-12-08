@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-markdup
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-markdup/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools markdup -S -T /tmp/mdtmp -s --duplicate-count @@ /dev/null
+    timeout: 5

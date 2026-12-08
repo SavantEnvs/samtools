@@ -1,0 +1,9 @@
+project: savantenvs/samtools
+target: samtools-fixmate
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-fixmate/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools fixmate -m -O sam @@ /dev/null
+    timeout: 5

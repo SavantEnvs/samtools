@@ -1,0 +1,10 @@
+# mayhem-lint: ok-image-path — the /mayhem/mayhem/build-fuzz/aux/ argument is a fixed READ-only side input (reference/BED/indexed BAM/read-group list), verified under docker run --read-only.
+project: savantenvs/samtools
+target: samtools-ampliconclip
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/samtools-ampliconclip/testsuite
+
+cmds:
+  - cmd: /mayhem/mayhem/build-fuzz/samtools ampliconclip --both-ends -b /mayhem/mayhem/build-fuzz/aux/primers.bed -o /dev/null @@
+    timeout: 5
